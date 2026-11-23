@@ -20,7 +20,7 @@ import { useState } from "react";
 import {Routes, Route, useNavigate, Link } from 'react-router';
 import CustomerServise from "./pages/CustomerServise";
 import Home from "./pages/Home";
-import Detail from "./pages/detail";
+import Detail from "./pages/Detail";
 
 function FoodMarket() {
 
@@ -49,7 +49,8 @@ function FoodMarket() {
                     {/* <Navbar.Brand onClick={()=>{location.href='/';}}>FoodMarket</Navbar.Brand> */}
                     <Navbar.Brand onClick={()=>{navigate('/')}}>FoodMarket</Navbar.Brand>
                     <Nav className="me-auto">
-                        <Nav.Link href="/Home"> <Link to = '/'>Home</Link> </Nav.Link>
+                        {/* <Nav.Link href="/Home"> <Link to = '/'>Home</Link> </Nav.Link> */}
+                        <Nav.Link onClick={()=>{navigate('/')}}>Home</Nav.Link>
                         <Nav.Link onClick={()=>{navigate('/detail')}}>FoodDetail(상세)</Nav.Link>
                         <Nav.Link onClick={()=>{navigate('/info')}}>정보석</Nav.Link>
                         <Nav.Link onClick={()=>{navigate('/help')}}>고객센터</Nav.Link>

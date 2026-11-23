@@ -125,7 +125,7 @@ export default function Detail({foods}){
                             }}>+</Button>
                         </div>
 
-                        <Button variant="primary">주문1하기</Button>
+                        <Button variant="primary">주문하기</Button>
                     </Col>
                 </Row>
             </Container>
