@@ -1,6 +1,7 @@
-import { Container, Row, Col, Button } from 'react-bootstrap';
+import { Container, Row, Col, Button, Modal } from 'react-bootstrap';
 import { useParams, useNavigate } from "react-router";
 import { useState, useEffect } from 'react';
+import './Detail.css';
 
 export default function Detail({foods}){
 
@@ -34,6 +35,11 @@ export default function Detail({foods}){
 
     useEffect(()=>{
         console.log('useEffect 함수 실행. [ordercount] : ', orderCount);
+
+        return ()=>{
+            console.log('useCount 함수 실행. [orderCount] -> return () 함수 실행');
+        }
+
     }, [orderCount])
 
     useEffect(()=>{
@@ -43,6 +49,52 @@ export default function Detail({foods}){
     useEffect(()=>{
         console.log('useEffect 함수 실행. [test, orderCount] : ');
     }, [test, orderCount])
+
+    
+
+    let [viewStatus, setViewStatus] = useState('');
+
+    useEffect(()=>{
+
+        //setTimeout(함수, 시간); 일정시간 후에 작동하도록 타이머거는 함수
+        setTimeout(() => {
+            setViewStatus('end');
+        }, 300);  // 300 밀리초
+
+    }, [])
+
+
+    let [modalShow, setModalShow] = useState(true); // 모달창 표시 여부 true | false
+
+    // 2초후에 모달 창 자동 닫기
+    useEffect(()=>{
+        // modalShow state 변수값 조정
+
+        setTimeout(() => {
+            setModalShow(false);
+        }, 2000);
+    })
+
+    useEffect(()=>{
+        //setTimeout    일정시간 후에 작동
+        //setInterval   일정시간마다 반복으로 실행
+        //비동기방식
+
+        //clearTimeout
+        //clearInterval
+
+        const interv = setInterval(() => {
+           console.log('interval') 
+        }, 1000);
+
+        //clean up function
+        return ()=>{
+            clearInterval(interv);
+        }
+
+    }, [orderCount])
+
+    
 
 //---------------------------------------------------------------------------------
 
@@ -104,7 +156,7 @@ export default function Detail({foods}){
 
     return (
         <div>
-            <Container>
+            <Container className={"start " + viewStatus}>
                 <Row>
                     <Col md={6}>
                         <img src={ import.meta.env.BASE_URL + food.imgPath} style={ {width:'100%'} } />
@@ -128,6 +180,32 @@ export default function Detail({foods}){
                         <Button variant="primary">주문하기</Button>
                     </Col>
                 </Row>
+
+
+
+                <Modal
+                    show={modalShow}
+                    onHide={()=>{setModalShow(false);}}
+                    size="lg"
+                    aria-labelledby="contained-modal-title-vcenter"
+                    centered
+                    >
+                    <Modal.Header closeButton>
+                        <Modal.Title id="contained-modal-title-vcenter">
+                        이랏샤이마세!
+                        </Modal.Title>
+                    </Modal.Header>
+                    <Modal.Body>
+                        <h4>아리까또 고자이마쓰</h4>
+                        <p>
+                        11234565
+                        </p>
+                    </Modal.Body>
+                    <Modal.Footer>
+                        <Button onClick={()=>{setModalShow(false);}}>Close</Button>
+                    </Modal.Footer>
+                </Modal>
+                
             </Container>
         </div>
     )
