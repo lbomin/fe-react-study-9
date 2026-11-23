@@ -168,16 +168,25 @@ export default function Detail({foods}){
 
                         <div>
                             <Button variant="dark" onClick={()=>{
-                                setOrderCount(orderCount-1);
+                                if(orderCount>0){
+                                    setOrderCount(orderCount-1);
+                                } else{
+                                    alert('최소수량입니다');
+                                }
+                                
                             }}>-</Button>
                             <span> {orderCount} </span>
                             <Button variant="dark" onClick={()=>{
-                                setOrderCount(orderCount+1);
+                                if(orderCount<food.stockCount){
+                                    setOrderCount(orderCount+1);
+                                } else{
+                                    alert('최대수량입니다');
+                                };
                                 console.log('onClick() 함수에서 출력 : ' + orderCount)
                             }}>+</Button>
                         </div>
 
-                        <Button variant="primary">주문하기</Button>
+                        {food.stockCount<0 ? <Button variant="danger" onClick={()=>{alert('값이 김보석이네')}}>김 보 석</Button> : food.stockCount<=0 ? <Button variant="danger" onClick={()=>{alert('상품이 품절입니다.')}}>품절</Button> : <Button variant="primary" >주문하기</Button>}
                     </Col>
                 </Row>
 
